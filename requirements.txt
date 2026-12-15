@@ -1,0 +1,2 @@
+psychopy==2026.2.5
+pyserial
