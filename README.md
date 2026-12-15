@@ -3,7 +3,7 @@
 PsychoPy task script for fMRI scanning sessions: a letter n-back
 working-memory task, block design cycling through 1-back, 2-back, and
 3-back (5 cycles of each, 15 blocks total, 8 minutes). See
-`nback_task.py` for the full implementation and timing parameters.
+`nback_task.py` for the full implementation and parameters.
 
 Participants respond on keys `1`-`4` (any of the four counts as a single
 "match" response) whenever the current letter matches the letter shown
@@ -13,10 +13,8 @@ Participants respond on keys `1`-`4` (any of the four counts as a single
 
 This task requires [PsychoPy](https://www.psychopy.org/) and a couple of
 small dependencies, listed in `requirements.txt`. The PsychoPy version is
-pinned (`psychopy==2026.2.5`) for reproducibility - the script was written
-and tested against this version, and PsychoPy has a history of breaking
-changes between releases, so pinning avoids behavior/timing drift on a
-fresh install. Bump the pin deliberately (and re-test) if you need a newer
+pinned (`psychopy==2026.2.5`) for reproducibility. Change version and
+test (and re-test) if you need a newer
 PsychoPy. The recommended way to set this up is a dedicated
 [conda](https://docs.conda.io/) environment.
 
@@ -29,19 +27,10 @@ PsychoPy. The recommended way to set this up is a dedicated
    conda create -n nback python=3.10
    conda activate nback
    ```
-3. Install the requirements (from the repository root, with the `nback`
+3. Install the requirements (from inside this folder, with the `nback`
    environment active):
    ```
    pip install -r requirements.txt
-   ```
-   > PsychoPy has many dependencies (wxPython, pyglet, etc.) and installing
-   > it via `pip` inside a conda env is the standard approach. If you hit
-   > build errors for `wxPython` on Linux, install it from conda-forge
-   > first: `conda install -c conda-forge wxpython`, then re-run the
-   > `pip install` above.
-4. Verify the install:
-   ```
-   python -c "import psychopy; import serial; print('OK')"
    ```
 
 ## Running
@@ -53,7 +42,8 @@ python nback_task.py
 
 A dialog box asks for the participant ID and session number before the
 task window opens. The task then waits for a scanner start trigger
-(keyboard key `s`, or a serial trigger on `COM3` at `57600` baud) before
+(keyboard key `s`, or a serial trigger pulse from the scanner on `COM3`
+at 57600 baud - matches `TRIGGER_BAUD` in `nback_task.py`) before
 stimulus timing begins, falling back to keyboard-only triggering if the
 serial port can't be opened - no scanner hardware is required to test the
 task. Press `escape` at any time to stop early; whatever trials have been
